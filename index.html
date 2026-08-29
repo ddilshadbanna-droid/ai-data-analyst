@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Data Analyst</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="brand">
+        <div class="brand-icon">✦</div>
+
+        <div>
+            <h2>AI Data Analyst</h2>
+            <p>Smart Data Intelligence</p>
+        </div>
+    </div>
+
+    <div class="header-status">
+        <span class="status-dot"></span>
+        Dashboard Ready
+    </div>
+
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div>
+
+            <span class="badge">
+                ✨ AI POWERED ANALYTICS
+            </span>
+
+            <h1>
+                Analyze Your Data<br>
+                <span>Smarter & Faster.</span>
+            </h1>
+
+            <p>
+                Upload your Excel or CSV dataset and transform
+                raw data into meaningful insights, charts and analytics.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= UPLOAD ================= -->
+
+    <section class="upload-card">
+
+        <div class="upload-icon">
+            📊
+        </div>
+
+        <h2>Upload Your Dataset</h2>
+
+        <p>
+            Support for Excel (.xlsx, .xls) and CSV files
+        </p>
+
+        <input
+            type="file"
+            id="fileInput"
+            accept=".csv,.xlsx,.xls"
+            hidden
+        >
+
+        <button
+            class="primary-btn"
+            onclick="document.getElementById('fileInput').click()"
+        >
+            Choose Dataset
+        </button>
+
+        <div id="fileName" class="file-name">
+            No file selected
+        </div>
+
+        <button
+            id="analyzeBtn"
+            class="analyze-btn"
+        >
+            🚀 Analyze Data
+        </button>
+
+        <div id="status" class="status">
+            Waiting for dataset...
+        </div>
+
+    </section>
+
+
+    <!-- ================= FILTERS ================= -->
+
+    <section class="filter-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="small-label">
+                    FILTERS
+                </span>
+
+                <h2>Interactive Data Filters</h2>
+            </div>
+
+            <button
+                id="resetFilters"
+                class="reset-btn"
+            >
+                Reset Filters
+            </button>
+
+        </div>
+
+        <div
+            id="filters"
+            class="filters"
+        ></div>
+
+    </section>
+
+
+    <!-- ================= KPI ================= -->
+
+    <section class="kpi-grid">
+
+        <div class="kpi-card blue">
+
+            <div class="kpi-icon">
+                💰
+            </div>
+
+            <div>
+                <span>Total Sales</span>
+                <h2 id="totalSales">—</h2>
+            </div>
+
+        </div>
+
+
+        <div class="kpi-card purple">
+
+            <div class="kpi-icon">
+                📦
+            </div>
+
+            <div>
+                <span>Total Orders</span>
+                <h2 id="totalOrders">—</h2>
+            </div>
+
+        </div>
+
+
+        <div class="kpi-card green">
+
+            <div class="kpi-icon">
+                📈
+            </div>
+
+            <div>
+                <span>Total Profit</span>
+                <h2 id="totalProfit">—</h2>
+            </div>
+
+        </div>
+
+
+        <div class="kpi-card orange">
+
+            <div class="kpi-icon">
+                🧾
+            </div>
+
+            <div>
+                <span>Average Order</span>
+                <h2 id="averageOrder">—</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CHARTS ================= -->
+
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="small-label">
+                    VISUAL ANALYTICS
+                </span>
+
+                <h2>Data Visualization</h2>
+            </div>
+
+        </div>
+
+
+        <div class="charts-grid">
+
+
+            <!-- 1 -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Sales by City</h3>
+                        <p>Revenue distribution across cities</p>
+                    </div>
+
+                    <span class="chart-number">01</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="cityChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- 2 -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Sales by Product</h3>
+                        <p>Product-wise sales performance</p>
+                    </div>
+
+                    <span class="chart-number">02</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="productChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- 3 -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Top 5 Products</h3>
+                        <p>Best performing products</p>
+                    </div>
+
+                    <span class="chart-number">03</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="topProductChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- 4 -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Monthly Sales</h3>
+                        <p>Sales trend over time</p>
+                    </div>
+
+                    <span class="chart-number">04</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- 5 -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Quantity by Category</h3>
+                        <p>Category-wise quantity</p>
+                    </div>
+
+                    <span class="chart-number">05</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- 6 -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Profit Analysis</h3>
+                        <p>Profit performance overview</p>
+                    </div>
+
+                    <span class="chart-number">06</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="profitChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= AI INSIGHTS ================= -->
+
+    <section class="ai-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="small-label">
+                    ARTIFICIAL INTELLIGENCE
+                </span>
+
+                <h2>AI Insights</h2>
+            </div>
+
+            <span class="ai-badge">
+                ● LIVE
+            </span>
+
+        </div>
+
+
+        <div
+            id="aiInsights"
+            class="insights-box"
+        >
+
+            <div class="empty-state">
+                <div>🤖</div>
+
+                <h3>Waiting for your data</h3>
+
+                <p>
+                    Upload and analyze a dataset to generate
+                    intelligent insights.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ASK AI ================= -->
+
+    <section class="ask-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="small-label">
+                    AI ASSISTANT
+                </span>
+
+                <h2>Ask AI About Your Data</h2>
+            </div>
+
+        </div>
+
+
+        <div class="question-box">
+
+            <input
+                type="text"
+                id="questionInput"
+                placeholder="Ask something about your data..."
+            >
+
+            <button
+                id="askBtn"
+                class="ask-btn"
+            >
+                Ask AI
+            </button>
+
+        </div>
+
+
+        <div class="question-chips">
+
+            <button onclick="setQuestion('What is the total sales?')">
+                Total Sales
+            </button>
+
+            <button onclick="setQuestion('What is the total profit?')">
+                Total Profit
+            </button>
+
+            <button onclick="setQuestion('Which city has highest sales?')">
+                Best City
+            </button>
+
+            <button onclick="setQuestion('What are the top 5 products?')">
+                Top 5 Products
+            </button>
+
+            <button onclick="setQuestion('Which month has highest sales?')">
+                Best Month
+            </button>
+
+            <button onclick="setQuestion('Give me dataset summary')">
+                Dataset Summary
+            </button>
+
+        </div>
+
+
+        <div
+            id="aiAnswer"
+            class="ai-answer"
+        >
+            🤖 AI answers will appear here.
+        </div>
+
+    </section>
+
+
+    <!-- ================= DATA TABLE ================= -->
+
+    <section class="table-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="small-label">
+                    DATA EXPLORER
+                </span>
+
+                <h2>Dataset Preview</h2>
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table id="dataTable">
+
+                <thead></thead>
+
+                <tbody></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 AI Data Analyst
+    </p>
+
+    <span>
+        Built for smarter decisions
+    </span>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
